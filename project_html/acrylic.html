@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Acrylic Colour Shop | eCommerce Paint Store</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --dark: #232323;
+            --text: #555;
+            --border: #e5e7eb;
+            --bg: #f5f7fa;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .topbar {
+            background: #111827;
+            padding: 14px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .topbar-container {
+            max-width: 1350px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* =========================
+           LAYOUT
+        ========================= */
+
+        .wrapper {
+            max-width: 1350px;
+            margin: 35px auto;
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 28px;
+            padding: 0 20px;
+        }
+
+        .content-area {
+            width: 100%;
+        }
+
+        /* =========================
+           PRODUCT CARD
+        ========================= */
+
+        .product-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .product-image {
+            overflow: hidden;
+        }
+
+        .product-image img {
+            height: 500px;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .product-content {
+            padding: 30px;
+        }
+
+        .product-title {
+            font-size: 34px;
+            color: #111827;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .product-subtitle {
+            color: #6b7280;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* =========================
+           SECTION BOX
+        ========================= */
+
+        .section-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+            width: fit-content;
+            min-width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #111827;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .section-box p {
+            line-height: 1.9;
+            margin-bottom: 14px;
+        }
+
+        /* =========================
+           FEATURE GRID
+        ========================= */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            transition: .3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .feature-box i {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 14px;
+        }
+
+        .feature-box h4 {
+            color: #111827;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-box p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #666;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+
+        .sidebar-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .price {
+            font-size: 42px;
+            color: #111827;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .live-btn {
+            width: 100%;
+            height: 56px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .live-btn:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+        }
+
+        .info-list {
+            margin-top: 22px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item strong {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        /* =========================
+           TAGS
+        ========================= */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #f3f4f6;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+            transition: .3s;
+            width: fit-content;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 992px) {
+
+            .wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media(max-width: 768px) {
+
+            .product-title {
+                font-size: 28px;
+            }
+
+            .product-content,
+            .section-box,
+            .sidebar-card {
+                padding: 22px;
+            }
+
+            .product-image img {
+                height: 260px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wrapper {
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div class="topbar-container">
+
+            <a href="../index.html">
+                <div class="logo">
+                    Mizan<span>Dev</span>
+                </div>
+            </a>
+
+            <a href="../index.html">
+                <button class="menu-toggle">
+                    <i class="bi bi-house"></i>
+                </button>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN -->
+    <div class="wrapper">
+
+        <!-- LEFT -->
+        <div class="content-area">
+
+            <!-- PRODUCT -->
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="../assets/img/portfolio/arclic_color.png" alt="Acrylic Colour Shop">
+                </div>
+
+                <div class="product-content">
+
+                    <h1 class="product-title">
+                        Acrylic Colour Shop - Modern Paint & Art Supplies eCommerce Platform
+                    </h1>
+
+                    <p class="product-subtitle">
+                        Complete online shopping solution for acrylic paints, brushes,
+                        canvases, and art accessories with product management,
+                        secure checkout, order tracking, and inventory management.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- OVERVIEW -->
+            <div class="section-box">
+
+                <h3 class="section-title">
+                    Project Overview
+                </h3>
+
+                <p>
+                    Acrylic Colour Shop is a modern eCommerce platform developed for
+                    selling paints, art supplies, and creative accessories online.
+                </p>
+
+                <p>
+                    The system provides advanced product management, shopping cart,
+                    online payment integration, order tracking, customer accounts,
+                    and responsive shopping experiences for artists and creative buyers.
+                </p>
+
+            </div>
+
+            <!-- FEATURES -->
+            <div class="section-box">
+
+                <h3 class="section-title">
+                    Main Features
+                </h3>
+
+                <div class="feature-grid">
+
+                    <div class="feature-box">
+                        <i class="bi bi-cart-check"></i>
+                        <h4>Online Shopping</h4>
+                        <p>Modern shopping cart and smooth customer checkout experience.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <i class="bi bi-palette"></i>
+                        <h4>Product Catalog</h4>
+                        <p>Manage paints, brushes, art tools, and creative supplies easily.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <i class="bi bi-credit-card"></i>
+                        <h4>Secure Payments</h4>
+                        <p>Integrated secure online payment gateway support.</p>
+                    </div>
+
+                    <div class="feature-box">
+                        <i class="bi bi-box-seam"></i>
+                        <h4>Order Tracking</h4>
+                        <p>Track customer orders and shipping delivery status in real-time.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- STACK -->
+            <div class="section-box">
+
+                <h3 class="section-title">
+                    Technology Stack
+                </h3>
+
+                <div class="tags">
+                    <span class="tag">Laravel</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">Bootstrap 5</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">jQuery</span>
+                    <span class="tag">REST API</span>
+                    <span class="tag">SSL Payment</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <aside class="sidebar">
+
+            <div class="sidebar-card">
+
+                <div class="price">৳00,000</div>
+
+                <a href="https://acryliccolourshop.com/" target="_blank">
+                    <button class="live-btn">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        Live Preview
+                    </button>
+                </a>
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <strong>Category</strong>
+                        <span>eCommerce</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Framework</strong>
+                        <span>Laravel</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Version</strong>
+                        <span>v1.5</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Created</strong>
+                        <span>2026</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Developer</strong>
+                        <span>Mizanur Rahman</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="sidebar-card">
+
+                <h3 class="section-title" style="font-size:22px;">
+                    Included Features
+                </h3>
+
+                <ul style="padding-left:20px; line-height:2;">
+
+                    <li>Responsive eCommerce UI</li>
+                    <li>Shopping Cart System</li>
+                    <li>Online Payment Gateway</li>
+                    <li>Inventory Management</li>
+                    <li>Order Tracking</li>
+                    <li>Admin Dashboard</li>
+
+                </ul>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Mizanur Rahman — Professional Laravel Developer
+    </footer>
+
+</body>
+
+</html>

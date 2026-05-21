@@ -46,7 +46,7 @@
   <link
     href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
     rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
@@ -182,6 +182,107 @@
         /* replaces top/left/right/bottom */
       }
     }
+
+    /* =========================
+      Professional Portfolio
+    ========================= */
+
+    .portfolio-card {
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      background: #fff;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .portfolio-img {
+      overflow: hidden;
+    }
+
+    .portfolio-img img {
+      height: 260px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .portfolio-card:hover .portfolio-img img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-card .card-body {
+      padding: 24px;
+    }
+
+    .portfolio-card .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #173b6c;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-card .card-text {
+      color: #555;
+      line-height: 1.7;
+      min-height: 90px;
+    }
+
+    .tech-stack span {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #173b6c;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin: 4px 4px 0 0;
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-weight: 600;
+    }
+
+    .card {
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    ul li {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .resume-card {
+      border-radius: 18px;
+      background: #ffffff;
+      transition: 0.3s ease;
+    }
+
+    .resume-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .resume-btn {
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .resume-btn:hover {
+      transform: translateY(-2px);
+    }
   </style>
 
   <!-- Structured Data (SEO Boost - Google Rich Results) -->
@@ -217,7 +318,8 @@
 
       <div class="profile">
         <a href="index.html"> <img src="assets/img/profile-img.jpg" alt="" class="img-fluid rounded-circle"></a>
-        <h1 class="text-light"><a href="index.html"><span data-i18n="name" style="font-family: 'Orbitron', sans-serif;">Mizanur Rahman</span></a></h1>
+        <h1 class="text-light"><a href="index.html"><span data-i18n="name"
+              style="font-family: 'Orbitron', sans-serif;">Mizanur Rahman</span></a></h1>
         <div class="social-links mt-3 text-center">
           <!-- <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a> -->
           <a href="https://www.facebook.com/Its.Mr.Mir/" class="facebook"><i class="bx bxl-facebook"></i></a>
@@ -303,8 +405,10 @@
         </div>
 
         <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/profile-img.jpg" class="img-fluid" alt="">
+          <div class="col-lg-4 d-flex" data-aos="fade-right">
+            <div class="w-100 rounded overflow-hidden shadow-sm" style="height: 100%;">
+              <img src="assets/img/profile-img.jpg" class="w-100 h-100" style="object-fit: cover;" alt="Profile">
+            </div>
           </div>
 
           <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
@@ -317,48 +421,132 @@
               </strong>
             </p>
 
-            <div class="row">
+            <div class="row g-4">
 
+              <!-- Left Column -->
               <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Location:</strong>
-                    <span>Dhaka, Bangladesh</span>
-                  </li>
 
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong>
-                    <span>
-                      <a href="https://mizanicst1234.github.io">Portfolio</a>
-                    </span>
-                  </li>
+                <div class="card shadow-sm border-0 h-100">
+                  <div class="card-body p-4">
 
-                  <li><i class="bi bi-chevron-right"></i> <strong>Primary Stack:</strong>
-                    <span>Laravel, PHP, MySQL</span>
-                  </li>
+                    <h5 class="fw-bold mb-3 text-primary" data-i18n="personal_info_title">
+                      <i class="bi bi-person-lines-fill me-2"></i>Personal Info
+                    </h5>
 
-                  <li><i class="bi bi-chevron-right"></i> <strong>Frontend:</strong>
-                    <span>HTML, CSS, Bootstrap, JavaScript, React</span>
-                  </li>
-                </ul>
+                    <ul class="list-unstyled mb-4">
+                      <li class="mb-3">
+                        <i class="bi bi-geo-alt text-primary me-2"></i>
+                        Sher-E-Bangla Nagar, Dhaka 1207
+                      </li>
+
+                      <li class="mb-3">
+                        <i class="bi bi-envelope text-primary me-2"></i>
+                        <a href="mailto:dev.mir.bd@gmail.com" class="text-decoration-none">
+                          dev.mir.bd@gmail.com
+                        </a>
+                      </li>
+
+                      <li class="mb-3">
+                        <i class="bi bi-linkedin text-primary me-2"></i>
+                        <a href="http://www.linkedin.com/in/mizanur-rahman-bd000" target="_blank"
+                          class="text-decoration-none">
+                          LinkedIn Profile
+                        </a>
+                      </li>
+                    </ul>
+
+                    <hr>
+
+                    <h5 class="fw-bold mb-3 text-primary" data-i18n="education_title">
+                      <i class="bi bi-mortarboard me-2"></i>Education
+                    </h5>
+
+                    <div class="mb-3">
+                      <h6 class="fw-semibold mb-1">
+                        Bachelor of Science (BSc) in CSE
+                      </h6>
+                      <small class="text-muted">
+                        Northern University Bangladesh<br>
+                        Session: 2023–2024 | Status: Appeared
+                      </small>
+                    </div>
+
+                    <div>
+                      <h6 class="fw-semibold mb-1">
+                        Diploma in Computer Technology
+                      </h6>
+                      <small class="text-muted">
+                        Institute Of Computer Science & Technology, Feni<br>
+                        Session: 2018–2019
+                      </small>
+                    </div>
+
+                  </div>
+                </div>
+
               </div>
 
+              <!-- Right Column -->
               <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>DevOps:</strong>
-                    <span>Linux, Deployment, CI/CD, Docker (Basic)</span>
-                  </li>
 
-                  <li><i class="bi bi-chevron-right"></i> <strong>Experience:</strong>
-                    <span>ERP Systems & Web Applications</span>
-                  </li>
+                <div class="card shadow-sm border-0 h-100">
+                  <div class="card-body p-4">
 
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong>
-                    <span>dev.mir.bd@gmail.com</span>
-                  </li>
+                    <h5 class="fw-bold mb-3 text-primary" data-i18n="technical_title">
+                      <i class="bi bi-gear-fill me-2"></i>Technical Profile
+                    </h5>
 
-                  <li><i class="bi bi-chevron-right"></i> <strong>Availability:</strong>
-                    <span>Freelance & Job Opportunities</span>
-                  </li>
-                </ul>
+                    <p class="mb-2">
+                      <strong>Primary Stack:</strong><br>
+                      <span class="badge bg-primary me-1">Laravel</span>
+                      <span class="badge bg-primary me-1">PHP</span>
+                      <span class="badge bg-primary me-1">MySQL</span>
+                    </p>
+
+                    <p class="mb-2">
+                      <strong>Frontend:</strong><br>
+                      <span class="badge bg-secondary me-1">HTML</span>
+                      <span class="badge bg-secondary me-1">CSS</span>
+                      <span class="badge bg-secondary me-1">Bootstrap</span>
+                      <span class="badge bg-secondary me-1">JavaScript</span>
+                      <span class="badge bg-secondary me-1">React</span>
+                    </p>
+
+                    <p class="mb-2">
+                      <strong>DevOps:</strong><br>
+                      <span class="badge bg-dark me-1">Linux</span>
+                      <span class="badge bg-dark me-1">CI/CD</span>
+                      <span class="badge bg-dark me-1">Docker (Basic)</span>
+                    </p>
+
+                    <p class="mb-3">
+                      <strong>Tools:</strong><br>
+                      <span class="badge bg-success me-1">Git</span>
+                      <span class="badge bg-success me-1">GitHub</span>
+                      <span class="badge bg-success me-1">Postman</span>
+                      <span class="badge bg-success me-1">Apache</span>
+                      <span class="badge bg-success me-1">Nginx</span>
+                    </p>
+
+                    <hr>
+
+                    <h5 class="fw-bold mb-3 text-primary" data-i18n="experience_title">
+                      <i class="bi bi-briefcase-fill me-2"></i>Experience
+                    </h5>
+
+                    <div class="mb-3">
+                      <div class="fw-semibold">Software Engineer (Project-Based)</div>
+                      <small class="text-muted">CodeAstro Bangladesh | Sep 2024 – Present</small>
+                    </div>
+
+                    <div>
+                      <div class="fw-semibold">Trainer – Web Design</div>
+                      <small class="text-muted">Moon IT Training Institute | 2018 – 2019</small>
+                    </div>
+
+                  </div>
+                </div>
+
               </div>
 
             </div>
@@ -520,27 +708,37 @@
 
     <!-- ======= Resume Section ======= -->
     <section id="resume" class="resume">
-      <h4 style="text-align: center;">
+      <div class="container text-center my-4">
 
-        <strong data-i18n="resume_text">
-          For View & Download PDF Resume Click Here...
-        </strong>
+        <div class="card border-0 shadow-sm p-4 resume-card">
 
-        <br><br>
+          <h4 class="fw-bold mb-2" data-i18n="resume_title">
+            Resume
+          </h4>
 
-        <!-- VIEW -->
-        <button class="btn btn-primary cv-btn me-2" onclick="openCV('view')">
-          <i class="bi bi-eye"></i>
-          <span data-i18n="resume_view">View Resume</span>
-        </button>
+          <p class="text-muted mb-4" data-i18n="resume_text">
+            View or download my professional resume to know more about my skills and experience.
+          </p>
 
-        <!-- DOWNLOAD -->
-        <button class="btn btn-secondary cv-btn" onclick="openCV('download')">
-          <i class="bi bi-download"></i>
-          <span data-i18n="resume_download">Download Resume</span>
-        </button>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
 
-      </h4>
+            <!-- VIEW BUTTON -->
+            <button class="btn btn-primary btn-lg px-4 resume-btn" onclick="openCV('view')">
+              <i class="bi bi-eye me-2"></i>
+              <span data-i18n="resume_view">View Resume</span>
+            </button>
+
+            <!-- DOWNLOAD BUTTON -->
+            <button class="btn btn-outline-primary btn-lg px-4 resume-btn" onclick="openCV('download')">
+              <i class="bi bi-download me-2"></i>
+              <span data-i18n="resume_download">Download Resume</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
 
       <div class="modal fade" id="cvPasswordModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
@@ -657,81 +855,203 @@
       <div class="container">
         <div class="row gy-4">
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app" data-aos="fade-up">
-            <img src="assets/img/portfolio/invest0.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Investtor Account Management</h4>
-              <p>Web Application</p>
-              <a href="assets/img/portfolio/invest.jpg" title="ERP - EDUCATION" data-gallery="portfolio-gallery-app"
-                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-              <a href="project_html/invest_erp.html" title="More Details" class="details-link"><i
-                  class="bi bi-link-45deg"></i></a>
+          <!-- Project 1 -->
+          <div class="col-lg-6 col-md-6" data-aos="fade-up">
+            <div class="card portfolio-card border-0 shadow-sm h-100">
+
+              <div class="portfolio-img">
+                <img src="assets/img/portfolio/visa-farm.jpg" class="card-img-top"
+                  alt="Visa Farm Document Management System">
+              </div>
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-primary">Laravel ERP</span>
+                  <small class="text-muted">Client Project</small>
+                </div>
+
+                <h4 class="card-title">
+                  Visa Farm
+                </h4>
+
+                <p class="card-text">
+                  Document Management System for Visa Agency with application tracking,
+                  client management and document processing system.
+                </p>
+
+                <!-- <div class="tech-stack mb-3">
+                  <span>Laravel</span>
+                  <span>MySQL</span>
+                  <span>Bootstrap</span>
+                  <span>JavaScript</span>
+                </div> -->
+
+                <div class="d-flex gap-2">
+
+                  <!-- Live Project -->
+                  <a href="https://visafarm.com/" target="_blank" class="btn btn-primary btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Live Project
+                  </a>
+
+                  <!-- View Details -->
+                  <a href="project_html/visa-farm.html" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-info-circle"></i>
+                    View Details
+                  </a>
+
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-product" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/portfolio/textile0.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Textile Management System</h4>
-              <p>ERP Software</p>
-              <a href="assets/img/portfolio/textile0.jpg" title="ERP - TEXTILE" data-gallery="portfolio-gallery-product"
-                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-              <a href="project_html/Core_php-details.html" title="More Details" class="details-link"><i
-                  class="bi bi-link-45deg"></i></a>
+          <!-- Project 2 -->
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="card portfolio-card border-0 shadow-sm h-100">
+
+              <div class="portfolio-img">
+                <img src="assets/img/portfolio/madrasah-1.png" class="card-img-top" alt="Nibras Madrasah Website">
+              </div>
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-success">Dynamic Website</span>
+                  <small class="text-muted">Client Project</small>
+                </div>
+
+                <h4 class="card-title">
+                  Nibras Madrasah
+                </h4>
+
+                <p class="card-text">
+                  Modern dynamic Madrasah website with notices, gallery,
+                  admission information and responsive UI.
+                </p>
+
+                <!-- <div class="tech-stack mb-3">
+                  <span>Laravel</span>
+                  <span>PHP</span>
+                  <span>Bootstrap</span>
+                </div> -->
+
+                <div class="d-flex gap-2">
+
+                  <a href="https://nibrasmadrasah.com/" target="_blank" class="btn btn-primary btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Live Project
+                  </a>
+
+                  <a href="project_html/nibras.html" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-info-circle"></i>
+                    View Details
+                  </a>
+
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/portfolio/hospital0.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Software 2</h4>
-              <p>ERP - HOSPITAL</p>
-              <a href="assets/img/portfolio/hospital0.jpg" title="ERP - HOSPITAL" data-gallery="portfolio-gallery-app"
-                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-              <a href="UnderConstruction.html" title="More Details" class="details-link"><i
-                  class="bi bi-link-45deg"></i></a>
+          <!-- Project 3 -->
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="card portfolio-card border-0 shadow-sm h-100">
+
+              <div class="portfolio-img" style="height:364px; overflow:hidden; border-radius:12px;">
+                <img src="assets/img/portfolio/goreracher.png" class="card-img-top" alt="Goreracher Ecommerce Website"
+                  style="width:100%; height:100%; object-fit:contain; background:#f8f9fa;">
+              </div>
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-warning text-dark">E-Commerce</span>
+                  <small class="text-muted">Client Project</small>
+                </div>
+
+                <h4 class="card-title">
+                  Goreracher
+                </h4>
+
+                <p class="card-text">
+                  E-commerce platform with product management,
+                  shopping cart, order system and responsive customer experience.
+                </p>
+
+                <!-- <div class="tech-stack mb-3">
+                  <span>Laravel</span>
+                  <span>MySQL</span>
+                  <span>jQuery</span>
+                  <span>Bootstrap</span>
+                </div> -->
+
+                <div class="d-flex gap-2">
+
+                  <a href="https://goreracher.com/" target="_blank" class="btn btn-primary btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Live Project
+                  </a>
+
+                  <a href="project_html/goreracher.html" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-info-circle"></i>
+                    View Details
+                  </a>
+
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-product" data-aos="fade-up" data-aos-delay="300">
-            <img src="assets/img/portfolio/agro0.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Softwares 2.2</h4>
-              <p>ERP-AGRO</p>
-              <a href="assets/img/portfolio/agro0.jpg" title="ERP-AGRO" data-gallery="portfolio-gallery-product"
-                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-              <a href="UnderConstruction.html" title="More Details" class="details-link"><i
-                  class="bi bi-link-45deg"></i></a>
+          <!-- Project 4 -->
+          <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="card portfolio-card border-0 shadow-sm h-100">
+
+              <div class="portfolio-img" style="height:364px; overflow:hidden; border-radius:12px;">
+                <img src="assets/img/portfolio/arclic_color.png" class="card-img-top"
+                  alt="Acrylic Colour Shop Ecommerce Website"
+                  style="width:100%; height:100%; object-fit:contain; background:#f8f9fa;">
+              </div>
+
+              <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-danger">Online Shop</span>
+                  <small class="text-muted">Client Project</small>
+                </div>
+
+                <h4 class="card-title">
+                  Acrylic Colour Shop
+                </h4>
+
+                <p class="card-text">
+                  Online acrylic colour and art materials shop
+                  with product showcase and customer ordering system.
+                </p>
+
+                <!-- <div class="tech-stack mb-3">
+                  <span>Laravel</span>
+                  <span>PHP</span>
+                  <span>Bootstrap</span>
+                </div> -->
+
+                <div class="d-flex gap-2">
+
+                  <a href="https://www.acryliccolour.shop/" target="_blank" class="btn btn-primary btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Live Project
+                  </a>
+
+                  <a href="project_html/acrylic.html" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-info-circle"></i>
+                    View Details
+                  </a>
+
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app" data-aos="fade-up" data-aos-delay="400">
-            <img src="assets/img/portfolio/pos2.jpg" class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Software 3</h4>
-              <p>POS ERP</p>
-              <a href="assets/img/portfolio/pos2.jpg" title="POS ERP" data-gallery="portfolio-gallery-app"
-                class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-              <a href="UnderConstruction.html" title="More Details" class="details-link"><i
-                  class="bi bi-link-45deg"></i></a>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-product" data-aos="fade-up" data-aos-delay="500">
-            <img src="assets/img/portfolio/insurance0.jpg " class="img-fluid" alt="">
-            <div class="portfolio-info">
-              <h4>Software 2.3</h4>
-              <p>Account Management ERP</p>
-              <a href="assets/img/portfolio/insurance0.jpg" title="Account Management ERP"
-                data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i
-                  class="bi bi-zoom-in"></i></a>
-              <a href="UnderConstruction.html" title="More Details" class="details-link"><i
-                  class="bi bi-link-45deg"></i></a>
-            </div>
-          </div>
-
-        </div><!-- End Portfolio Container -->
-
+        </div>
       </div>
 
     </section><!-- /Portfolio Section -->
@@ -991,13 +1311,9 @@
       <div class="copyright">
         &copy; Copyright <strong><span>Mizanur-Rahman</span></strong>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
+      <!-- <div class="credits">
         Designed by <a href="#">Mizanur-Rahman</a>
-      </div>
+      </div> -->
     </div>
   </footer><!-- End  Footer -->
 
@@ -1053,7 +1369,12 @@
         hero_prefix: "I'm a",
         resume_download: "Download Resume",
         enter_password_title: "Enter Password",
-        enter_password_desc: "Please enter password to access CV"
+        enter_password_desc: "Please enter password to access CV",
+        personal_info_title: "Personal Information",
+        career_title: "Career Objective",
+        education_title: "Education",
+        technical_title: "Technical Profile",
+        experience_title: "Experience"
       },
 
       bn: {
@@ -1087,7 +1408,12 @@
         hero_prefix: "আমি একজন",
         resume_download: "ডাউনলোড করুন",
         enter_password_title: "পাসওয়ার্ড দিন",
-        enter_password_desc: "সিভি দেখতে পাসওয়ার্ড দিন"
+        enter_password_desc: "সিভি দেখতে পাসওয়ার্ড দিন",
+        personal_info_title: "ব্যক্তিগত তথ্য",
+        career_title: "ক্যারিয়ার লক্ষ্য",
+        education_title: "শিক্ষাগত যোগ্যতা",
+        technical_title: "টেকনিক্যাল প্রোফাইল",
+        experience_title: "অভিজ্ঞতা"
       }
     };
 
@@ -1202,61 +1528,61 @@
     }
   </script>
 
- <script>
-document.getElementById("contactForm").addEventListener("submit", async function (e) {
-  e.preventDefault();
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-  const form = e.target;
-  const data = new FormData(form);
+      const form = e.target;
+      const data = new FormData(form);
 
-  const submitBtn = form.querySelector("button[type='submit']");
-  submitBtn.disabled = true;
-  submitBtn.innerText = "Sending...";
+      const submitBtn = form.querySelector("button[type='submit']");
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Sending...";
 
-  const modal = new bootstrap.Modal(document.getElementById("formResultModal"));
-  const icon = document.getElementById("resultIcon");
-  const title = document.getElementById("resultTitle");
-  const message = document.getElementById("resultMessage");
+      const modal = new bootstrap.Modal(document.getElementById("formResultModal"));
+      const icon = document.getElementById("resultIcon");
+      const title = document.getElementById("resultTitle");
+      const message = document.getElementById("resultMessage");
 
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      body: data,
-      headers: {
-        "Accept": "application/json"
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        const result = await response.json(); // ✅ IMPORTANT FIX
+
+        if (response.ok && result.ok) {
+          // SUCCESS
+          icon.innerHTML = "✔";
+          icon.style.color = "green";
+          title.innerText = "Success!";
+          message.innerText = "Your message has been sent successfully.";
+          form.reset();
+        } else {
+          // FAIL
+          icon.innerHTML = "✖";
+          icon.style.color = "red";
+          title.innerText = "Failed!";
+          message.innerText = "Something went wrong. Please try again.";
+        }
+
+      } catch (error) {
+        icon.innerHTML = "✖";
+        icon.style.color = "red";
+        title.innerText = "Network Error!";
+        message.innerText = "Please check your internet connection.";
       }
+
+      modal.show();
+
+      submitBtn.disabled = false;
+      submitBtn.innerText = "Send Message";
     });
-
-    const result = await response.json(); // ✅ IMPORTANT FIX
-
-    if (response.ok && result.ok) {
-      // SUCCESS
-      icon.innerHTML = "✔";
-      icon.style.color = "green";
-      title.innerText = "Success!";
-      message.innerText = "Your message has been sent successfully.";
-      form.reset();
-    } else {
-      // FAIL
-      icon.innerHTML = "✖";
-      icon.style.color = "red";
-      title.innerText = "Failed!";
-      message.innerText = "Something went wrong. Please try again.";
-    }
-
-  } catch (error) {
-    icon.innerHTML = "✖";
-    icon.style.color = "red";
-    title.innerText = "Network Error!";
-    message.innerText = "Please check your internet connection.";
-  }
-
-  modal.show();
-
-  submitBtn.disabled = false;
-  submitBtn.innerText = "Send Message";
-});
-</script>
+  </script>
 </body>
 
 </html>
